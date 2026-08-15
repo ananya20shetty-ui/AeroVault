@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AeroVault X | AI Powered Airline Reservation Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="bg-slate-950 text-slate-100">
+    <div class="page-shell">
+        <header class="nav-glass fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-white/10">
+            <nav class="container mx-auto flex items-center justify-between px-6 py-4">
+                <a href="/" class="brand flex items-center gap-3 text-white font-bold text-xl tracking-tight">
+                    <i class="fa-solid fa-plane-up fa-lg text-cyan-300"></i>
+                    AeroVault X
+                </a>
+                <div class="hidden md:flex items-center gap-6 text-sm">
+                    <a href="/about">About</a>
+                    <a href="/login">Sign In</a>
+                    <a href="/register" class="btn-glow">Join</a>
+                </div>
+                <button id="mobileMenuToggle" class="md:hidden text-white text-xl"><i class="fa-solid fa-bars"></i></button>
+            </nav>
+        </header>
+        <main class="hero-section min-h-screen pt-28 overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-10 items-center">
+                    <section data-aos="fade-right" class="space-y-6">
+                        <span class="badge">Premium Airline AI Booking</span>
+                        <h1 class="text-5xl md:text-6xl font-extrabold leading-tight">Fly smarter with AeroVault X.</h1>
+                        <p class="max-w-2xl text-slate-300">Book curated flights, predict fares, manage premium reservations and access a futuristic airline ecosystem designed for modern travelers.</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="/search" class="btn-primary">Search Flights</a>
+                            <a href="/dashboard" class="btn-outline">Open Dashboard</a>
+                        </div>
+                        <div class="hero-stats grid grid-cols-2 gap-4 mt-8">
+                            <div class="stat-card glass-card">
+                                <span>Routes</span>
+                                <h3>120+</h3>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <span>Global Airports</span>
+                                <h3>35</h3>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <span>Loyal Customers</span>
+                                <h3>28K</h3>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <span>AI Predictions</span>
+                                <h3>Real-time</h3>
+                            </div>
+                        </div>
+                    </section>
+                    <section data-aos="fade-left" class="relative">
+                        <div class="hero-card glass-card p-8 overflow-hidden">
+                            <div class="flight-visual absolute inset-0 opacity-30 pointer-events-none"></div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <p class="text-slate-300 uppercase tracking-[0.3em] text-xs">Smart search</p>
+                                    <h2 class="text-2xl font-semibold">Instant fare prediction</h2>
+                                </div>
+                                <div class="badge badge-glow">AI</div>
+                            </div>
+                            <div class="flight-card grid grid-cols-1 gap-4 p-4 rounded-3xl bg-slate-950/70 border border-white/10 shadow-xl">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-cyan-300 font-semibold">DXB → LHR</span>
+                                    <span class="text-slate-300">Next departure</span>
+                                </div>
+                                <div class="text-5xl font-bold">$1,149</div>
+                                <div class="flex items-center gap-3 text-slate-400 text-sm">
+                                    <span><i class="fa-solid fa-clock"></i> 7h 50m</span>
+                                    <span><i class="fa-solid fa-suitcase-rolling"></i> Premium</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="flight-search-widget glass-card mt-16 p-8" data-aos="fade-up">
+                    <h2 class="text-3xl font-semibold mb-6">Book your next journey</h2>
+                    <form action="/search" method="post" class="grid lg:grid-cols-5 gap-4">
+                        <input type="text" name="origin" placeholder="Origin airport code" required class="input-glass" />
+                        <input type="text" name="destination" placeholder="Destination airport code" required class="input-glass" />
+                        <input type="date" name="travel_date" class="input-glass" required />
+                        <select name="travel_class" class="input-glass">
+                            <option>Economy</option>
+                            <option>Business</option>
+                            <option>First</option>
+                        </select>
+                        <button class="btn-primary">Find Flights</button>
+                    </form>
+                </div>
+                <section class="mt-24 grid lg:grid-cols-3 gap-8">
+                    <article class="glass-card p-8" data-aos="zoom-in">
+                        <span class="text-cyan-300 uppercase text-xs tracking-[0.3em]">Smart</span>
+                        <h3 class="text-2xl font-semibold mt-4">AI Fare Prediction</h3>
+                        <p class="mt-4 text-slate-300">Receive premium price estimates and know the best time to secure your ticket with machine-inspired predictions.</p>
+                    </article>
+                    <article class="glass-card p-8" data-aos="zoom-in" data-aos-delay="100">
+                        <span class="text-cyan-300 uppercase text-xs tracking-[0.3em]">Visual</span>
+                        <h3 class="text-2xl font-semibold mt-4">Route Timeline</h3>
+                        <p class="mt-4 text-slate-300">Track every leg of your journey with a premium timeline visual and seat availability heatmap.</p>
+                    </article>
+                    <article class="glass-card p-8" data-aos="zoom-in" data-aos-delay="200">
+                        <span class="text-cyan-300 uppercase text-xs tracking-[0.3em]">Secure</span>
+                        <h3 class="text-2xl font-semibold mt-4">Instant Confirmation</h3>
+                        <p class="mt-4 text-slate-300">Complete the booking flow with secure session authentication and simulated payments in a sleek UX.</p>
+                    </article>
+                </section>
+                <section class="mt-24">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h2 class="text-4xl font-bold">Popular destinations</h2>
+                            <p class="text-slate-400">Luxury routes powered by AeroVault X.</p>
+                        </div>
+                        <a href="/about" class="text-cyan-300 hover:underline">Explore More</a>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="destination-card glass-card p-6" data-aos="fade-up">
+                            <span class="text-sm uppercase tracking-[0.25em] text-cyan-300">Dubai</span>
+                            <h3 class="mt-3 text-2xl font-semibold">Emirates Oasis</h3>
+                            <p class="mt-3 text-slate-300">Cloud service and premium transfer options for modern travelers.</p>
+                        </div>
+                        <div class="destination-card glass-card p-6" data-aos="fade-up" data-aos-delay="100">
+                            <span class="text-sm uppercase tracking-[0.25em] text-cyan-300">London</span>
+                            <h3 class="mt-3 text-2xl font-semibold">Royal Sky Access</h3>
+                            <p class="mt-3 text-slate-300">Luxury arrivals and exclusive business lounge access included.</p>
+                        </div>
+                        <div class="destination-card glass-card p-6" data-aos="fade-up" data-aos-delay="200">
+                            <span class="text-sm uppercase tracking-[0.25em] text-cyan-300">Singapore</span>
+                            <h3 class="mt-3 text-2xl font-semibold">Urban Flight Circuit</h3>
+                            <p class="mt-3 text-slate-300">Designed for executives and global nomads seeking top-tier routes.</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="mt-24 grid lg:grid-cols-2 gap-10">
+                    <div class="glass-card p-8" data-aos="fade-right">
+                        <h2 class="text-3xl font-semibold">Customer stories</h2>
+                        <p class="text-slate-400 mt-4">AeroVault X is built for reliable, elevated travel from booking to boarding.</p>
+                        <div class="space-y-4 mt-8">
+                            <div class="testimonial-card p-5 bg-slate-900/70 rounded-3xl border border-white/10">
+                                <p class="text-slate-300">"Best booking system I have used. The seat map and dashboard feel premium."</p>
+                                <div class="mt-4 text-sm text-slate-400">— Maya K., Frequent Flyer</div>
+                            </div>
+                            <div class="testimonial-card p-5 bg-slate-900/70 rounded-3xl border border-white/10">
+                                <p class="text-slate-300">"The AI fare prediction saved me money on my last business trip."</p>
+                                <div class="mt-4 text-sm text-slate-400">— Liam S., Travel Planner</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card p-8" data-aos="fade-left">
+                        <h2 class="text-3xl font-semibold">Frequently asked questions</h2>
+                        <div class="faq-list mt-6 space-y-4">
+                            <div class="faq-item">
+                                <button class="faq-toggle">What is AeroVault X?</button>
+                                <div class="faq-content">A premium airline reservation platform with AI fare prediction, booking analytics and dynamic boarding pass creation.</div>
+                            </div>
+                            <div class="faq-item">
+                                <button class="faq-toggle">Can I cancel and refund?</button>
+                                <div class="faq-content">Yes, cancellations are managed in-app with automatic refund calculation and confirmation.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        <footer class="footer-glass py-10 mt-24 border-t border-white/10">
+            <div class="container mx-auto px-6 text-slate-400 grid gap-4 md:grid-cols-2">
+                <div>
+                    <h3 class="text-xl font-semibold text-white">AeroVault X</h3>
+                    <p class="max-w-xl mt-3">A futuristic airline reservation platform built for premium booking, analytics, and seamless travel experiences.</p>
+                </div>
+                <div class="flex flex-wrap gap-4 justify-end items-center">
+                    <a href="/about" class="hover:text-white">About</a>
+                    <a href="/login" class="hover:text-white">Sign in</a>
+                    <a href="/register" class="hover:text-white">Register</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

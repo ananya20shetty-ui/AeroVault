@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment | AeroVault X</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="bg-slate-950 text-slate-100">
+    <div class="min-h-screen py-16 px-6">
+        <div class="container mx-auto grid lg:grid-cols-2 gap-8">
+            <section class="glass-card p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-bold">Payment summary</h2>
+                    <span class="status-badge">Secure</span>
+                </div>
+                <div class="space-y-4 text-slate-300">
+                    <div class="payment-line"><strong>Flight</strong> {{ flight.flight_number }} / {{ flight.origin_airport }} → {{ flight.destination_airport }}</div>
+                    <div class="payment-line"><strong>Seat</strong> {{ booking.seat }}</div>
+                    <div class="payment-line"><strong>Class</strong> {{ booking.travel_class }}</div>
+                    <div class="payment-line"><strong>Passengers</strong> {{ booking.passengers }}</div>
+                    <div class="payment-line"><strong>Total fare</strong> ${{ '%.2f'|format(booking.total_fare) }}</div>
+                    <div class="payment-line"><strong>Taxes + Service</strong> $75.00</div>
+                </div>
+                <form method="post" class="space-y-6 mt-8">
+                    <label class="form-label">Payment method</label>
+                    <select name="payment_method" class="input-glass w-full">
+                        <option>Visa</option>
+                        <option>Mastercard</option>
+                        <option>Crypto</option>
+                    </select>
+                    <button type="submit" class="btn-primary w-full">Confirm payment</button>
+                </form>
+            </section>
+            <aside class="glass-card p-8">
+                <h3 class="text-xl font-semibold mb-4">Booking preview</h3>
+                <div class="space-y-5 text-slate-300">
+                    <div><strong>Departure</strong><br>{{ flight.departure_date }} at {{ flight.departure_time }}</div>
+                    <div><strong>Arrival</strong><br>{{ flight.arrival_time }}</div>
+                    <div><strong>Airline</strong><br>{{ flight.airline }}</div>
+                    <div><strong>Boarding gate</strong><br>B12</div>
+                    <div><strong>Travel advisory</strong><br>Bring digital ID and arrive 2 hours early.</div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

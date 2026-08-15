@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cancellation | AeroVault X</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="bg-slate-950 text-slate-100">
+    <div class="page-shell">
+        <header class="topbar glass-card fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-white/10">
+            <div class="container mx-auto px-6 flex items-center justify-between py-4">
+                <a href="/dashboard" class="text-white font-semibold"><i class="fa-solid fa-chevron-left"></i> Back</a>
+                <a href="/logout" class="btn-primary-sm">Logout</a>
+            </div>
+        </header>
+        <main class="pt-28 pb-16">
+            <div class="container mx-auto px-6">
+                <div class="glass-card p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-3xl font-bold">Manage bookings</h2>
+                            <p class="text-slate-400 mt-2">Cancel confirmed tickets and view refund estimates instantly.</p>
+                        </div>
+                    </div>
+                    {% if reservations %}
+                    <div class="grid gap-6">
+                        {% for reservation in reservations %}
+                        <div class="reservation-card glass-card p-6 grid md:grid-cols-3 gap-4 items-center">
+                            <div>
+                                <span class="text-slate-400">{{ reservation.flight_number }}</span>
+                                <h3 class="text-2xl font-semibold mt-2">{{ reservation.origin_airport }} → {{ reservation.destination_airport }}</h3>
+                                <p class="text-slate-400 mt-2">Departure {{ reservation.departure_date }} at {{ reservation.departure_time }}</p>
+                            </div>
+                            <div class="text-slate-200">
+                                <p><strong>Status:</strong> {{ reservation.status }}</p>
+                                <p><strong>Total:</strong> ${{ '%.2f'|format(reservation.total_fare) }}</p>
+                            </div>
+                            <form method="post" class="text-right">
+                                {% if reservation.status == 'Confirmed' %}
+                                <input type="hidden" name="reservation_id" value="{{ reservation.id }}" />
+                                <button type="submit" class="btn-danger">Cancel</button>
+                                {% else %}
+                                <span class="text-slate-400">Already cancelled</span>
+                                {% endif %}
+                            </form>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-16 text-slate-400">
+                        <p>No active reservations found.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

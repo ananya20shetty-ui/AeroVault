@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking | AeroVault X</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="bg-slate-950 text-slate-100">
+    <div class="page-shell">
+        <header class="topbar glass-card fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-white/10">
+            <div class="container mx-auto px-6 flex items-center justify-between py-4">
+                <a href="/search" class="text-white font-semibold"><i class="fa-solid fa-chevron-left"></i> Back to search</a>
+                <a href="/dashboard" class="btn-outline-sm">Dashboard</a>
+            </div>
+        </header>
+        <main class="pt-28 pb-16">
+            <div class="container mx-auto px-6 grid lg:grid-cols-3 gap-8">
+                <section class="glass-card p-8 lg:col-span-2">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="text-slate-400 uppercase tracking-[0.3em]">Select seat</span>
+                            <h2 class="text-3xl font-bold mt-2">Choose your premium cabin</h2>
+                        </div>
+                        <span class="status-badge">{{ flight.origin_airport }} → {{ flight.destination_airport }}</span>
+                    </div>
+                    <div class="seat-map grid grid-cols-6 gap-3 mb-8" id="seatMap" data-reserved='{{ reserved|tojson }}'>
+                        {% for row in [1,2,3,4,5,6] %}
+                            {% for col in ['A','B','C','D','E','F'] %}
+                            <button type="button" class="seat" data-seat="{{ row }}{{ col }}">{{ row }}{{ col }}</button>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                    <form method="post" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="form-label">Seat number</label>
+                                <input name="seat" id="selectedSeat" readonly class="input-glass w-full" required />
+                            </div>
+                            <div>
+                                <label class="form-label">Travel class</label>
+                                <select name="travel_class" class="input-glass w-full">
+                                    <option>Economy</option>
+                                    <option>Business</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="form-label">Passengers</label>
+                                <input type="number" name="passengers" min="1" value="1" class="input-glass w-full" required />
+                            </div>
+                            <div class="info-panel glass-card p-4">
+                                <p class="text-slate-400">Flight</p>
+                                <p class="mt-2 text-xl font-semibold">{{ flight.flight_number }}</p>
+                                <p class="text-slate-400 mt-2">Depart {{ flight.departure_date }} at {{ flight.departure_time }}</p>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Continue to payment</button>
+                    </form>
+                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-card p-5">
+                            <span class="text-slate-400">Total seats left</span>
+                            <p class="text-3xl font-semibold mt-3">{{ flight.seats_available }}</p>
+                        </div>
+                        <div class="glass-card p-5">
+                            <span class="text-slate-400">Estimated fare</span>
+                            <p class="text-3xl font-semibold mt-3">${{ flight.base_price }}</p>
+                        </div>
+                    </div>
+                </section>
+                <aside class="glass-card p-8">
+                    <h3 class="text-xl font-semibold">Flight details</h3>
+                    <div class="mt-6 space-y-4 text-slate-300">
+                        <div><strong>Route:</strong> {{ flight.origin_airport }} → {{ flight.destination_airport }}</div>
+                        <div><strong>Airline:</strong> {{ flight.airline }}</div>
+                        <div><strong>Duration:</strong> {{ flight.duration }} hrs</div>
+                        <div><strong>Boarding:</strong> {{ flight.departure_time }}</div>
+                        <div><strong>Arrival:</strong> {{ flight.arrival_time }}</div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="font-semibold mb-3">Guidance</h4>
+                        <ul class="space-y-2 text-slate-400">
+                            <li><i class="fa-solid fa-check text-cyan-300"></i> Choose an available seat.</li>
+                            <li><i class="fa-solid fa-check text-cyan-300"></i> Select fare and passenger count.</li>
+                            <li><i class="fa-solid fa-check text-cyan-300"></i> Use payment simulation to confirm.</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" crossorigin="anonymous"></script>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

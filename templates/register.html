@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | AeroVault X</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="bg-slate-950 text-slate-100">
+    <div class="min-h-screen flex items-center justify-center px-6 py-12">
+        <div class="auth-shell glass-card p-10 w-full max-w-lg">
+            <div class="mb-8 text-center">
+                <a href="/" class="inline-flex items-center gap-2 text-white text-xl font-semibold"><i class="fa-solid fa-plane"></i>AeroVault X</a>
+                <h1 class="mt-4 text-4xl font-bold">Create your account</h1>
+                <p class="text-slate-400 mt-2">Start booking premium flights with AI-powered travel planning.</p>
+            </div>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="space-y-3 mb-4">
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+            {% endwith %}
+            <form method="post" class="space-y-5">
+                <div>
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="name" class="input-glass w-full" required />
+                </div>
+                <div>
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="input-glass w-full" required />
+                </div>
+                <div>
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="input-glass w-full" required minlength="6" />
+                </div>
+                <div>
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" name="confirm_password" class="input-glass w-full" required />
+                </div>
+                <button type="submit" class="btn-primary w-full">Create Account</button>
+            </form>
+            <p class="mt-6 text-center text-slate-400">Already a member? <a href="/login" class="text-cyan-300">Sign in</a></p>
+        </div>
+    </div>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

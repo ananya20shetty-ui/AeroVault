@@ -1,0 +1,4 @@
+flask
+flask-session
+mysql-connector-python
+werkzeug

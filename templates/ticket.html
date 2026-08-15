@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket | AeroVault X</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="bg-slate-950 text-slate-100">
+    <div class="min-h-screen flex items-center justify-center px-6 py-16">
+        <div class="ticket-card glass-card p-10 max-w-4xl w-full shadow-2xl border border-white/10">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-4xl font-bold">Boarding pass</h1>
+                    <p class="text-slate-400">AeroVault X reservation confirmed.</p>
+                </div>
+                <div class="text-right">
+                    <span class="badge">E-Ticket</span>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="ticket-panel">
+                    <span class="text-slate-400">Passenger</span>
+                    <h2 class="text-2xl font-semibold mt-2">{{ ticket.user_name }}</h2>
+                    <span class="text-slate-400">{{ ticket.email }}</span>
+                </div>
+                <div class="ticket-panel">
+                    <span class="text-slate-400">Flight</span>
+                    <h2 class="text-2xl font-semibold mt-2">{{ ticket.flight_number }}</h2>
+                    <span class="text-slate-400">{{ ticket.airline }}</span>
+                </div>
+                <div class="ticket-panel">
+                    <span class="text-slate-400">Status</span>
+                    <h2 class="text-2xl font-semibold mt-2">{{ ticket.status }}</h2>
+                    <span class="text-slate-400">Seat {{ ticket.seat_number }}</span>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 mt-10">
+                <div class="ticket-info glass-card p-6">
+                    <p><strong>Route</strong></p>
+                    <p class="mt-2 text-xl">{{ ticket.origin_airport }} → {{ ticket.destination_airport }}</p>
+                    <p class="mt-4"><strong>Departure</strong></p>
+                    <p class="mt-2">{{ ticket.departure_date }} at {{ ticket.departure_time }}</p>
+                </div>
+                <div class="ticket-info glass-card p-6">
+                    <p><strong>Arrival</strong></p>
+                    <p class="mt-2 text-xl">{{ ticket.arrival_time }}</p>
+                    <p class="mt-4"><strong>Total Paid</strong></p>
+                    <p class="mt-2 text-cyan-300 text-2xl">${{ '%.2f'|format(ticket.total_fare) }}</p>
+                </div>
+            </div>
+            <div class="mt-10 flex items-center justify-between">
+                <button onclick="window.print()" class="btn-primary">Print ticket</button>
+                <div class="text-slate-400">Reservation ID: <strong>#{{ ticket.id }}</strong></div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

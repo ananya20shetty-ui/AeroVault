@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | AeroVault X</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="bg-slate-950 text-slate-100">
+    <div class="admin-shell">
+        <header class="topbar glass-card fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-white/10">
+            <div class="container mx-auto px-6 flex items-center justify-between py-4">
+                <div class="flex items-center gap-4">
+                    <span class="text-white text-xl font-semibold"><i class="fa-solid fa-chart-simple"></i> Admin</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="/logout" class="btn-primary-sm">Logout</a>
+                </div>
+            </div>
+        </header>
+        <main class="pt-28 pb-16">
+            <div class="container mx-auto px-6 space-y-8">
+                <section class="grid lg:grid-cols-4 gap-6">
+                    <div class="glass-card p-6">
+                        <span class="text-slate-400">Revenue</span>
+                        <h3 class="text-4xl font-bold mt-3">${{ '%.2f'|format(stats.total_revenue) }}</h3>
+                    </div>
+                    <div class="glass-card p-6">
+                        <span class="text-slate-400">Bookings</span>
+                        <h3 class="text-4xl font-bold mt-3">{{ stats.total_bookings }}</h3>
+                    </div>
+                    <div class="glass-card p-6">
+                        <span class="text-slate-400">Users</span>
+                        <h3 class="text-4xl font-bold mt-3">{{ stats.active_users }}</h3>
+                    </div>
+                    <div class="glass-card p-6">
+                        <span class="text-slate-400">Occupancy</span>
+                        <h3 class="text-4xl font-bold mt-3">{{ stats.occupancy }}%</h3>
+                    </div>
+                </section>
+                <section class="grid lg:grid-cols-2 gap-6">
+                    <div class="glass-card p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-semibold">Route performance</h3>
+                            <span class="text-slate-400">Top routes</span>
+                        </div>
+                        <canvas id="routeChart"></canvas>
+                    </div>
+                    <div class="glass-card p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-semibold">Cancellation trends</h3>
+                            <span class="text-slate-400">Live update</span>
+                        </div>
+                        <div class="text-slate-300">Cancellations keep revenue resilience high with a 25% retention rate and smart refund workflows.</div>
+                        <div class="mt-8 grid grid-cols-2 gap-4">
+                            <div class="stat-card p-4">
+                                <span class="text-slate-400">Cancelled</span>
+                                <h4 class="text-3xl font-bold">{{ stats.cancelled }}</h4>
+                            </div>
+                            <div class="stat-card p-4">
+                                <span class="text-slate-400">Active users</span>
+                                <h4 class="text-3xl font-bold">{{ stats.active_users }}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="grid lg:grid-cols-3 gap-6">
+                    <div class="glass-card p-6">
+                        <h3 class="text-xl font-semibold mb-4">Top routes</h3>
+                        <ul class="space-y-3">
+                            {% for route in top_routes %}
+                            <li class="route-item"><span>{{ route.origin_airport }} → {{ route.destination_airport }}</span><span class="text-cyan-300">{{ route.count }} bookings</span></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="glass-card p-6">
+                        <h3 class="text-xl font-semibold mb-4">Active users</h3>
+                        <ul class="space-y-3">
+                            {% for user in users %}
+                            <li class="route-item">{{ user.name }}<span>{{ user.email }}</span></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="glass-card p-6">
+                        <h3 class="text-xl font-semibold mb-4">Weather alert</h3>
+                        <ul class="space-y-3">
+                            {% for airport in weather %}
+                            <li class="route-item"><span>{{ airport.code }} - {{ airport.city }}</span><span>{{ airport.weather }}</span></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.min.js" crossorigin="anonymous"></script>
+    <script>
+        window.adminData = {
+            topRoutes: {{ top_routes|tojson }},
+        };
+    </script>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
